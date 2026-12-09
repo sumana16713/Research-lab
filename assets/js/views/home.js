@@ -25,15 +25,16 @@ export function renderHome(app) {
       <p class="find-me">Find me on <a href="${esc(person.links.linkedin)}" ${ext}>LinkedIn</a> and <a href="${esc(person.links.github)}" ${ext}>GitHub</a>, or read my <a href="#/cv">CV</a>.</p>
     </section>
 
+    ${writing.length ? `<section class="block" id="writing" aria-labelledby="writing-h">
+      <h2 id="writing-h">Writing</h2>
+      <ul class="entries">${writing.map((w) => `<li><strong>${esc(w.title)}</strong> <span class="dim">(${esc(w.kind)}${w.status ? `, ${esc(w.status)}` : ''})</span>${w.with ? `<br><span class="dim">With ${esc(w.with)}</span>` : ''}${w.note ? `<br>${esc(w.note)}` : ''}</li>`).join('')}</ul>
+    </section>` : ''}
+
     <section class="block" id="research" aria-labelledby="research-h">
       <h2 id="research-h">Things I built that you can play with</h2>
       <ul>${labs.map((l) => `<li><a href="#/lab/${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>
     </section>
 
-    ${writing.length ? `<section class="block" id="writing" aria-labelledby="writing-h">
-      <h2 id="writing-h">Writing</h2>
-      <ul class="entries">${writing.map((w) => `<li><strong>${esc(w.title)}</strong> <span class="dim">(${esc(w.kind)}${w.status ? `, ${esc(w.status)}` : ''})</span>${w.with ? `<br><span class="dim">With ${esc(w.with)}</span>` : ''}${w.note ? `<br>${esc(w.note)}` : ''}</li>`).join('')}</ul>
-    </section>` : ''}
 
     <section class="block" id="experience" aria-labelledby="experience-h">
       <h2 id="experience-h">Experience</h2>
