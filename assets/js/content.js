@@ -211,9 +211,8 @@ export const writing = [
   { kind: 'Research paper', status: 'in progress', with: 'Alexis Wichowski',
     title: 'When AI Controls the Grid: Human Oversight, Safety, and Accountability in Critical Energy Infrastructure (working title)',
     note: 'When should operators be able to override an AI recommendation, when should automation pause, and who is accountable if an AI-assisted decision causes harm?' },
-  { kind: 'Nonfiction book', status: 'in progress',
-    title: 'A book on civilization and progress (title to come)',
-    note: 'What makes a civilization good, and how do we know when it’s actually making progress? Possible directions: The Illusion of Progress, or What Is a Good Civilization?' },
+  { kind: 'Book', status: 'in progress',
+    title: 'The Convergence of India and Cambodia: Cultural and Technological Interactions' },
 ];
 
 /** Selected honours. */
