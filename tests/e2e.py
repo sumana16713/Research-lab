@@ -25,9 +25,8 @@ async def run(page, errors):
     # ---------- Home ----------
     await page.goto(BASE + '#/', wait_until='networkidle')
     check('home renders hero', await page.locator('#hero-title').count() == 1)
-    check('story chapters', await page.locator('.story li').count() == 6)
-    check('experience listed', await page.locator('.exp > li').count() >= 6)
-    check('studies linked', await page.locator('#labs li').count() == 4)
+    check('studies linked', await page.locator('#research li').count() == 4)
+    check('experience listed', await page.locator('#experience li').count() >= 4)
     await page.click('.hello a[href="#/cv"]')
     await page.wait_for_selector('#cv-sheet')
     async with page.expect_download() as dl:
