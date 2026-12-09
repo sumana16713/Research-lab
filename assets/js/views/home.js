@@ -22,7 +22,7 @@ export function renderHome(app) {
       <p>AI safety is what I keep coming back to. It brings together a lot of what I like to think about. Psychology makes me curious about why we trust something that sounds certain. Philosophy makes me wonder what it means to be responsible for a decision you had five seconds to review. Working in energy gave me somewhere concrete to explore both.</p>
       <p>In my <a href="#/lab/safety">interactive study on human oversight</a>, I look at what happens when an AI system recommends rerouting power during an outage. Asking a human to approve it sounds straightforward. Now give that person a few seconds, incomplete information, and a very confident recommendation. What would they need to see to say, “Wait”? And when might waiting make things worse?</p>
       <p>That’s the question I’m spending more time on these days. If you have a book or an essay that might make me rethink it, I can always open one more tab.</p>
-      <p class="find-me">Find me on <a href="${esc(person.links.linkedin)}" ${ext}>LinkedIn</a> and <a href="${esc(person.links.github)}" ${ext}>GitHub</a>, or read my <a href="#/cv">CV</a>.</p>
+      <p class="find-me">Email me at <a href="mailto:${esc(person.links.email)}">${esc(person.links.email)}</a>, find me on <a href="${esc(person.links.linkedin)}" ${ext}>LinkedIn</a> and <a href="${esc(person.links.github)}" ${ext}>GitHub</a>, or read my <a href="#/cv">CV</a>.</p>
     </section>
 
     ${writing.length ? `<section class="block" id="writing" aria-labelledby="writing-h">

@@ -25,7 +25,7 @@ export const person = {
   links: {
     linkedin: 'https://www.linkedin.com/in/sumana-panuganti-ab1907180/',
     github: 'https://github.com/sumana16713',
-    email: '', // Add a public email address here to show it in the Contact section.
+    email: 'sumana.panuganti@gmail.com',
     cvPdf: '',
     photo: '', // Path to a portrait, e.g. 'assets/img/sumana.jpg'. Shown at the top of the home page. // Optional: path to a PDF, e.g. 'assets/Sumana-Panuganti-CV.pdf'. The HTML CV always works.
   },
