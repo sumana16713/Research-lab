@@ -3,7 +3,7 @@
    ========================================================================== */
 .page { width: min(680px, 100% - 2 * var(--margin)); margin-inline: auto; padding: clamp(2.5rem, 7vw, 4.5rem) 0 clamp(4rem, 9vw, 6rem); }
 .page p { max-width: none; }
-.portrait { width: 168px; height: 168px; object-fit: cover; border-radius: 50%; margin: 0 0 28px; }
+.portrait { width: 100%; height: auto; aspect-ratio: 1230 / 896; object-fit: cover; border-radius: 6px; margin: 0 0 32px; }
 .hello h1 { font-size: clamp(2.2rem, 6vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 20px; }
 .hello p { font-size: 1.0625rem; line-height: 1.75; margin: 0 0 18px; }
 .hello .find-me { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }

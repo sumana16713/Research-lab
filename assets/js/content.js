@@ -27,7 +27,7 @@ export const person = {
     github: 'https://github.com/sumana16713',
     email: 'sumana.panuganti@gmail.com',
     cvPdf: '',
-    photo: '', // Path to a portrait, e.g. 'assets/img/sumana.jpg'. Shown at the top of the home page. // Optional: path to a PDF, e.g. 'assets/Sumana-Panuganti-CV.pdf'. The HTML CV always works.
+    photo: 'assets/img/sumana.jpg', // Path to a portrait, e.g. 'assets/img/sumana.jpg'. Shown at the top of the home page. // Optional: path to a PDF, e.g. 'assets/Sumana-Panuganti-CV.pdf'. The HTML CV always works.
   },
 };
 
