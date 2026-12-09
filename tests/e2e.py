@@ -25,10 +25,9 @@ async def run(page, errors):
     # ---------- Home ----------
     await page.goto(BASE + '#/', wait_until='networkidle')
     check('home renders hero', await page.locator('#hero-title').count() == 1)
-    check('studies listed', await page.locator('.study-list li').count() == 4)
-    check('projects listed', await page.locator('#projects .plain-list li').count() >= 5)
-    await page.click('.doodle')
-    check('doodle responds', 'reading' in (await page.get_attribute('.doodle', 'aria-label')))
+    check('story chapters', await page.locator('.story li').count() == 6)
+    check('experience listed', await page.locator('.exp > li').count() >= 6)
+    check('studies linked', await page.locator('#labs li').count() == 4)
     await page.click('.hello a[href="#/cv"]')
     await page.wait_for_selector('#cv-sheet')
     async with page.expect_download() as dl:
@@ -37,9 +36,9 @@ async def run(page, errors):
     if await page.is_visible('.nav-toggle'):
         await page.click('.nav-toggle')
         check('mobile menu opens', await page.is_visible('#nav-links'))
-    await page.click('a[data-nav="projects"]')
+    await page.click('a[data-nav="experience"]')
     await page.wait_for_timeout(400)
-    check('nav to section', page.url.endswith('#/s/projects'))
+    check('nav to section', page.url.endswith('#/s/experience'))
 
     # ---------- Safety lab ----------
     await page.goto(BASE + '#/lab/safety', wait_until='networkidle')

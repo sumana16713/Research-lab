@@ -56,7 +56,7 @@ async function route() {
     const target = document.getElementById(r.section);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   }
-  $$('[data-nav]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === r.section || (r.section === 'labs' && a.dataset.nav === 'research') || (r.view === 'lab' && a.dataset.nav === 'research') || (r.view === 'project' && a.dataset.nav === 'projects') || (r.view === 'cv' && a.dataset.nav === 'cv'))));
+  $$('[data-nav]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === r.section || (r.section === 'labs' && a.dataset.nav === 'research') || (r.view === 'lab' && a.dataset.nav === 'research') || (r.view === 'project' && a.dataset.nav === 'research') || (r.section === 'projects' && a.dataset.nav === 'research') || (r.view === 'cv' && a.dataset.nav === 'cv'))));
 }
 
 const toggleBtn = $('.nav-toggle');
