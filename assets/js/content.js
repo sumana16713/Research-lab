@@ -203,6 +203,12 @@ export const presentations = [
   { title: 'Enhancing Data Processing Efficiency with AWS Glue and Lambda', venue: 'Summer Internship Poster Session, Eli Lilly and Company, Indianapolis, IN', date: 'August 2023', kind: 'Poster' },
 ];
 
+/**
+ * Writing in progress: books and papers. Rendered on the home page only when non-empty.
+ * { kind: 'Book' | 'Paper', title, with: 'co-authors', status: 'In progress', note: 'one line' }
+ */
+export const writing = [];
+
 /** Selected honours. */
 export const honors = [
   'Summer Institute in Survey Research Techniques Fellowship, University of Michigan (2023)',

@@ -2,16 +2,10 @@
  * Home page, in the spirit of a plain academic homepage: a photo, a few short
  * paragraphs, and simple lists. Every fact comes from content.js.
  */
-import { person, labs, projects, experience, honors } from '../content.js';
+import { person, labs, projects, experience, honors, presentations, education, writing } from '../content.js';
 import { esc } from '../lib/dom.js';
 
-const ROLES = [
-  ['Technical Product Analyst', 'GSCE', '2026'],
-  ['Software Engineer, Data & Platform', 'Sky Acres', '2024–2026'],
-  ['Analyst Intern', 'Eli Lilly and Company', '2023'],
-  ['Student Researcher', 'NASA MINDS and NASA Better Together', '2021–2024'],
-  ['Co-founder', 'SquarExchange', '2021–2023'],
-];
+
 
 export function renderHome(app) {
   const ext = 'target="_blank" rel="me noopener"';
@@ -36,19 +30,34 @@ export function renderHome(app) {
       <ul>${labs.map((l) => `<li><a href="#/lab/${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>
     </section>
 
+    ${writing.length ? `<section class="block" id="writing" aria-labelledby="writing-h">
+      <h2 id="writing-h">Writing</h2>
+      <ul class="entries">${writing.map((w) => `<li><strong>${esc(w.title)}</strong> <span class="dim">(${esc(w.kind)}${w.status ? `, ${esc(w.status)}` : ''})</span>${w.with ? `<br><span class="dim">With ${esc(w.with)}</span>` : ''}${w.note ? `<br>${esc(w.note)}` : ''}</li>`).join('')}</ul>
+    </section>` : ''}
+
     <section class="block" id="experience" aria-labelledby="experience-h">
       <h2 id="experience-h">Experience</h2>
-      <ul>${ROLES.map(([r, o, d]) => `<li>${esc(r)}, <strong>${esc(o)}</strong> <span class="dim">(${esc(d)})</span></li>`).join('')}</ul>
+      <ul class="entries">${experience.map((e) => `<li><strong>${esc(e.role)}</strong>, ${esc(e.org)} <span class="dim">(${esc(e.dates)})</span><br>${esc(e.bullets[0])}</li>`).join('')}</ul>
     </section>
 
     <section class="block" id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h">Projects</h2>
-      <ul>${cases.map((p) => `<li><a href="#/project/${p.id}">${esc(p.title)}</a> <span class="dim">(${esc(p.dates)})</span></li>`).join('')}</ul>
+      <ul class="entries">${cases.map((p) => `<li><a href="#/project/${p.id}">${esc(p.title)}</a>, ${esc(p.org)} <span class="dim">(${esc(p.dates)})</span><br>${esc(p.summary)}</li>`).join('')}</ul>
+    </section>
+
+    <section class="block" id="education" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <ul class="entries">${education.map((e) => `<li><strong>${esc(e.degree)}</strong>, ${esc(e.school)} <span class="dim">(${esc(e.dates)})</span>${e.detail ? `<br>${esc(e.detail)}` : ''}</li>`).join('')}</ul>
     </section>
 
     <section class="block" id="awards" aria-labelledby="awards-h">
-      <h2 id="awards-h">Awards</h2>
-      <ul>${honors.slice(0, 4).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      <h2 id="awards-h">Awards and honours</h2>
+      <ul class="entries">${honors.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    </section>
+
+    <section class="block" id="talks" aria-labelledby="talks-h">
+      <h2 id="talks-h">Presentations</h2>
+      <ul class="entries">${presentations.map((t) => `<li>“${esc(t.title)}”<br><span class="dim">${esc(t.kind)}, ${esc(t.venue)}, ${esc(t.date)}</span></li>`).join('')}</ul>
     </section>
 
     <section class="block" id="contact" aria-labelledby="contact-h">

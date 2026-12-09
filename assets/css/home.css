@@ -13,6 +13,8 @@
 .block li { margin: 0 0 8px; line-height: 1.6; }
 .block li::marker { color: var(--ink-3); }
 .block strong { font-weight: 600; }
+.entries li { margin-bottom: 14px; line-height: 1.6; }
+.entries .dim { color: var(--ink-3); }
 
 /* ---- CV page --------------------------------------------------------------------- */
 .cv-page .crumbs { padding: 0 0 18px; }
