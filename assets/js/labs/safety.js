@@ -10,7 +10,7 @@ import { esc, $, $$, slider, toggle, select, readControl, syncOutputs, details, 
 import { lineChart } from '../lib/charts.js';
 
 // Black, ivory and burnt orange: automation light, human decisions dark, fallback in orange
-const OUTCOME_COLOR = { auto: '#e2dccd', 'auto-veto': '#c4bdab', human: '#6b6c62', 'human-2': '#34362f', fallback: '#b65c3a' };
+const OUTCOME_COLOR = { auto: '#e2dccd', 'auto-veto': '#c4bdab', human: '#6b6c62', 'human-2': '#34362f', fallback: '#b0694b' };
 const MX_LABEL = { thermal: [-11, 4, 'end'], frequency: [0, -12, 'middle'], restoration: [11, 4, 'start'], forecast: [11, 4, 'start'], cyber: [-11, 16, 'end'] };
 const SITUATION_KEYS = ['confidence', 'uncertainty', 'severity', 'harm', 'timeWindow'];
 

@@ -25,8 +25,9 @@ export const person = {
   links: {
     linkedin: 'https://www.linkedin.com/in/sumana-panuganti-ab1907180/',
     github: 'https://github.com/sumana16713',
-    email: '', // Add a public email address here to show it in the Contact section.
-    cvPdf: '', // Optional: path to a PDF, e.g. 'assets/Sumana-Panuganti-CV.pdf'. The HTML CV always works.
+    email: 'sumana.panuganti@gmail.com',
+    cvPdf: '',
+    photo: '', // Path to a portrait, e.g. 'assets/img/sumana.jpg'. Shown at the top of the home page. // Optional: path to a PDF, e.g. 'assets/Sumana-Panuganti-CV.pdf'. The HTML CV always works.
   },
 };
 
@@ -200,6 +201,18 @@ export const experience = [
 export const presentations = [
   { title: 'Pioneering Space Agriculture: Cultivating Plants with Innovative Techniques', venue: 'NASA STEM Better Together Conference, San Jose, CA', date: 'November 2023', kind: 'Poster' },
   { title: 'Enhancing Data Processing Efficiency with AWS Glue and Lambda', venue: 'Summer Internship Poster Session, Eli Lilly and Company, Indianapolis, IN', date: 'August 2023', kind: 'Poster' },
+];
+
+/**
+ * Writing in progress: books and papers. Rendered on the home page only when non-empty.
+ * { kind: 'Book' | 'Paper', title, with: 'co-authors', status: 'In progress', note: 'one line' }
+ */
+export const writing = [
+  { kind: 'Research paper', status: 'in progress', with: 'Alexis Wichowski',
+    title: 'When AI Controls the Grid: Human Oversight, Safety, and Accountability in Critical Energy Infrastructure (working title)',
+    note: 'When should operators be able to override an AI recommendation, when should automation pause, and who is accountable if an AI-assisted decision causes harm?' },
+  { kind: 'Book', status: 'in progress',
+    title: 'The Convergence of India and Cambodia: Cultural and Technological Interactions' },
 ];
 
 /** Selected honours. */

@@ -55,7 +55,7 @@ export function lineChart(container, opts) {
   const path = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join('');
   const area = (hi, lo) => `${path(hi)}L${xs(n - 1)},${ys(lo ? lo[n - 1] : yMin)}${(lo || new Array(n).fill(yMin)).map((v, i) => [i, v]).reverse().map(([i, v]) => `L${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join('')}Z`;
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(opts.ariaLabel || 'Chart')}"><defs><pattern id="band-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="rgba(182,92,58,0.05)"/><line x1="0" y1="0" x2="0" y2="5" stroke="#b65c3a" stroke-width="0.6" stroke-opacity="0.45"/></pattern></defs>`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(opts.ariaLabel || 'Chart')}"><defs><pattern id="band-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="rgba(182,92,58,0.05)"/><line x1="0" y1="0" x2="0" y2="5" stroke="#b0694b" stroke-width="0.6" stroke-opacity="0.45"/></pattern></defs>`;
   (opts.bands || []).forEach((b) => {
     const x0 = xs(Math.max(0, b.from - 0.5)), x1 = xs(Math.min(n - 1, b.to - 0.5));
     svg += `<rect x="${x0}" y="${M.top}" width="${Math.max(2, x1 - x0)}" height="${ih}" class="chart-band"/>`;

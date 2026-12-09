@@ -300,7 +300,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--ivory); pa
 .flow-node text { font: 12px var(--sans); fill: var(--ink); }
 .flow-node .flow-val { font: 11px var(--mono); fill: var(--ink-2); }
 .flow-edge { fill: none; stroke: var(--blue); stroke-opacity: 0.85; stroke-linecap: butt; transition: stroke-width 0.4s var(--ease); }
-.flow-edge.is-solar { stroke: #c9a24a; }
+.flow-edge.is-solar { stroke: #b8955a; }
 .flow-edge.is-grid { stroke: #a9b7bf; }
 .flow-edge.is-charge { stroke: var(--olive); }
 .flow-edge.is-unserved { stroke: var(--orange); }
@@ -332,3 +332,9 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--ivory); pa
   .matrix { min-width: 470px; }
   .flow { min-width: 600px; }
 }
+
+/* Plain academic restyle: calmer headings on the study pages */
+.lab-head h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; }
+.lab-question { font-style: normal; font-size: clamp(1.15rem, 1.8vw, 1.45rem); color: var(--ink-2); }
+.block-h { font-size: 1.6rem; line-height: 1.15; }
+.cs-head h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }

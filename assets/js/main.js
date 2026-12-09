@@ -12,6 +12,7 @@
 import { renderHome } from './views/home.js';
 import { renderProject } from './views/project.js';
 import { renderLab } from './views/lab.js';
+import { renderCV } from './views/cv.js';
 import { $, $$ } from './lib/dom.js';
 
 const app = $('#app');
@@ -22,6 +23,7 @@ function parse() {
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
   if (parts[0] === 'lab' && parts[1]) return { view: 'lab', id: parts[1] };
   if (parts[0] === 'project' && parts[1]) return { view: 'project', id: parts[1] };
+  if (parts[0] === 'cv' || (parts[0] === 's' && parts[1] === 'cv')) return { view: 'cv', id: 'cv' };
   if (parts[0] === 's' && parts[1]) return { view: 'home', section: parts[1] };
   return { view: 'home' };
 }
@@ -38,6 +40,7 @@ async function route() {
     try {
       if (r.view === 'lab') cleanup = await renderLab(app, r.id);
       else if (r.view === 'project') cleanup = renderProject(app, r.id);
+      else if (r.view === 'cv') cleanup = renderCV(app);
       else cleanup = renderHome(app);
     } catch (err) {
       console.error(err);
@@ -53,7 +56,7 @@ async function route() {
     const target = document.getElementById(r.section);
     if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   }
-  $$('[data-nav]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === r.section || (r.view === 'lab' && a.dataset.nav === 'labs') || (r.view === 'project' && a.dataset.nav === 'projects'))));
+  $$('[data-nav]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === r.section || (r.section === 'labs' && a.dataset.nav === 'research') || (r.view === 'lab' && a.dataset.nav === 'research') || (r.view === 'project' && a.dataset.nav === 'research') || (r.section === 'projects' && a.dataset.nav === 'research') || (r.section === 'awards' && a.dataset.nav === 'experience') || (r.view === 'cv' && a.dataset.nav === 'cv'))));
 }
 
 const toggleBtn = $('.nav-toggle');
@@ -70,6 +73,10 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#/"]');
   if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); currentView = currentView || ''; route(); }
 });
+
+const nav = $('.site-nav');
+const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 $('#year').textContent = new Date().getFullYear();
 window.addEventListener('hashchange', route);

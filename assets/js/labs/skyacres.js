@@ -148,18 +148,18 @@ export function mount(root) {
       const sel = p.id === selected;
       const z = stats.find((s) => s.parcel.id === p.id);
       ctx.lineWidth = sel ? 2.5 : 1;
-      ctx.strokeStyle = sel ? '#252722' : 'rgba(37,39,34,0.7)';
+      ctx.strokeStyle = sel ? '#1f1f21' : 'rgba(37,39,34,0.7)';
       ctx.setLineDash(sel ? [] : [4, 3]);
       ctx.strokeRect(x0 + 0.5, y0 + 0.5, x1 - x0 - 1, y1 - y0 - 1);
       ctx.setLineDash([]);
       const label = `${p.id} ${p.name}`;
       ctx.font = `${sel ? 500 : 400} 12px "IBM Plex Mono", monospace`;
       const tw = ctx.measureText(label).width;
-      ctx.fillStyle = sel ? '#252722' : 'rgba(244,241,234,0.92)';
+      ctx.fillStyle = sel ? '#1f1f21' : 'rgba(244,241,234,0.92)';
       ctx.fillRect(x0 + 6, y0 + 6, tw + 26, 20);
-      ctx.fillStyle = { low: '#777c58', moderate: '#c9971a', high: '#b65c3a', unknown: '#9a978c' }[z.risk.level];
+      ctx.fillStyle = { low: '#7f8a66', moderate: '#b8955a', high: '#b0694b', unknown: '#9a978c' }[z.risk.level];
       ctx.fillRect(x0 + 12, y0 + 12, 8, 8);
-      ctx.fillStyle = sel ? '#f4f1ea' : '#252722';
+      ctx.fillStyle = sel ? '#fbf8f2' : '#1f1f21';
       ctx.fillText(label, x0 + 26, y0 + 20.5);
     }
 
@@ -167,7 +167,7 @@ export function mount(root) {
     const W_ = canvas.width, H_ = canvas.height;
     ctx.fillStyle = 'rgba(244,241,234,0.92)';
     ctx.fillRect(W_ - 246, H_ - 58, 236, 48);
-    ctx.fillStyle = '#252722'; ctx.strokeStyle = '#252722'; ctx.lineWidth = 1;
+    ctx.fillStyle = '#1f1f21'; ctx.strokeStyle = '#1f1f21'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(W_ - 30, H_ - 50); ctx.lineTo(W_ - 24, H_ - 32); ctx.lineTo(W_ - 30, H_ - 36); ctx.lineTo(W_ - 36, H_ - 32); ctx.closePath(); ctx.fill();
     ctx.font = '500 11px "IBM Plex Mono", monospace'; ctx.fillText('N', W_ - 34, H_ - 18);
     const bar = (200 / METRES_PER_PIXEL) * SCALE; // 200 m
@@ -179,8 +179,8 @@ export function mount(root) {
 
     $('#map-title', root).textContent = `${dateOf(cond.day)}, day ${cond.day} of the season`;
     $('#legend', root).innerHTML = layer === 'ndvi'
-      ? `<span>NDVI</span><span>0.0</span><span class="ramp" style="background:${RAMP_CSS}"></span><span>0.9</span><span class="swatch" style="background:#f6f4ee;border:1px solid #252722"></span><span>Cloud (masked)</span><span>Dashed outline: field boundary</span>`
-      : layer === 'mask' ? '<span class="swatch" style="background:#b65c3a"></span><span>Masked pixel</span><span class="swatch" style="background:#e9e5db;border:1px solid #252722"></span><span>Clear pixel</span>'
+      ? `<span>NDVI</span><span>0.0</span><span class="ramp" style="background:${RAMP_CSS}"></span><span>0.9</span><span class="swatch" style="background:#f6f4ee;border:1px solid #1f1f21"></span><span>Cloud (masked)</span><span>Dashed outline: field boundary</span>`
+      : layer === 'mask' ? '<span class="swatch" style="background:#b0694b"></span><span>Masked pixel</span><span class="swatch" style="background:#f3eee3;border:1px solid #1f1f21"></span><span>Clear pixel</span>'
         : '<span>Simulated true colour, for orientation only. Analysis uses NDVI.</span>';
   }
 

@@ -96,7 +96,7 @@ export function mount(root) {
     <div class="control-actions"><button class="btn" data-action="download">Download framework summary</button></div>
   </section>`;
 
-  const barrierColor = (v) => (v >= 0.7 ? 'var(--orange)' : v >= 0.45 ? '#c9971a' : 'var(--olive)');
+  const barrierColor = (v) => (v >= 0.7 ? 'var(--orange)' : v >= 0.45 ? '#b8955a' : 'var(--olive)');
 
   function renderBarriers() {
     const a = assessBarriers(answers);
