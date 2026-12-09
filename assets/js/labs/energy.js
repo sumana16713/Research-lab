@@ -7,7 +7,7 @@ import { esc, $, $$, slider, readControl, syncOutputs, details, download, announ
 import { lineChart } from '../lib/charts.js';
 
 // Engineering-drawing palette: solar ochre, storage blue, grid pale blue-grey, shortfall orange
-const COLORS = { solar: '#c9a24a', battery: '#617b89', grid: '#b9c3c8', unserved: '#b65c3a', demand: '#252722', curtailed: '#c8c2b3', charge: '#777c58' };
+const COLORS = { solar: '#b8955a', battery: '#6b8291', grid: '#b9c3c8', unserved: '#b0694b', demand: '#1f1f21', curtailed: '#c8c2b3', charge: '#7f8a66' };
 
 const PRESETS = {
   sunny: { label: 'Clear summer day', set: { cloudiness: 5, peakDemandMW: 55, outageHours: 0 } },

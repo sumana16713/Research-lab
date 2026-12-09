@@ -1,278 +1,126 @@
 /**
- * Home page. Composition, top to bottom:
- *   opening (name, tagline, intro, academic panel) · research index + Fig. 1 ·
- *   research questions + method · four studies · projects · experience ·
- *   interests · CV · contact.
+ * Home page: one simple column, written in the first person.
+ *   hello · things to play with (the four studies) · projects · experience ·
+ *   interests · say hi.
+ * The CV lives on its own page (views/cv.js).
  */
-import { person, education, agenda, labs, projects, experience, interests, skills, presentations, honors, toolset } from '../content.js';
-import { esc, $, $$, download, announce } from '../lib/dom.js';
-import { mountFig1 } from '../fig1.js';
+import { person, agenda, labs, projects, experience, interests, education } from '../content.js';
+import { esc, $, prefersReducedMotion } from '../lib/dom.js';
 import { labPreview } from './previews.js';
 
-const METHOD = [
-  { step: 'Frame the decision', body: 'Start from the decision a person or system has to make, and what a wrong decision costs.',
-    labs: { safety: 'Which automated actions in a grid need a person, and why.', skyacres: 'Whether a field needs attention this week.', energy: 'How much storage to plan for.', agrione: 'Which program a farmer should apply to, if any.' } },
-  { step: 'Model the mechanism', body: 'Build the simplest model that captures the mechanism, and write every assumption down.',
-    labs: { safety: 'Risk index R = impact × (1 − effective confidence).', skyacres: 'Double-logistic NDVI phenology with a water-stress factor.', energy: 'Hourly energy balance with battery power and energy limits.', agrione: 'Six barrier dimensions and rule-based eligibility checks.' } },
-  { step: 'Show the uncertainty', body: 'Make visible what the model does not know, and decline to answer when the data cannot support one.',
-    labs: { safety: 'Out-of-distribution scores discount confidence and can force escalation.', skyacres: 'Fields with under 20% clear pixels are reported as unknown.', energy: 'Seeded demand noise, and outage scenarios beyond average conditions.', agrione: 'Every result shows the rule behind it; every program is fictional.' } },
-  { step: 'Keep a person accountable', body: 'Trace each output to its inputs and rules, so someone can check it and own the decision.',
-    labs: { safety: 'An audit log records inputs, rules fired and who decided.', skyacres: 'Each alert shows the baseline it is measured against.', energy: 'An assumptions table and a scenario comparison.', agrione: 'Missing documents and failed criteria listed for every program.' } },
-];
+const lowerField = (f) => (f.startsWith('AI') ? f : f[0].toLowerCase() + f.slice(1));
 
-const pad = (n) => String(n).padStart(2, '0');
+/* A small original doodle: crop rows on a little planet, with a satellite in
+   orbit. Click it and the satellite takes a reading and the sprouts grow. */
+const DOODLE = `
+<svg viewBox="0 0 160 160" class="doodle-svg" aria-hidden="true">
+  <circle cx="80" cy="80" r="50" class="d-orbit"/>
+  <g class="d-planet">
+    <circle cx="80" cy="80" r="30" class="d-ground"/>
+    <path d="M56 72 Q80 66 104 72 M52 82 Q80 76 108 82 M55 92 Q80 86 105 92 M62 101 Q80 97 98 101" class="d-rows"/>
+    <g class="d-sprouts">
+      <path d="M68 64 v-8 M68 59 q-5 -4 -8 0 M68 59 q5 -4 8 0"/>
+      <path d="M90 62 v-8 M90 57 q-5 -4 -8 0 M90 57 q5 -4 8 0"/>
+    </g>
+  </g>
+  <g class="d-sat">
+    <path d="M80 40 L66 64 L94 64 Z" class="d-beam"/>
+    <rect x="73" y="25" width="14" height="10" rx="2" class="d-body"/>
+    <rect x="57" y="27" width="13" height="6" rx="1" class="d-panel"/>
+    <rect x="90" y="27" width="13" height="6" rx="1" class="d-panel"/>
+  </g>
+</svg>`;
 
 export function renderHome(app) {
-  const projectDomains = [...new Set(projects.flatMap((p) => p.domains))].sort();
+  const fields = person.fields.map(lowerField);
+  const past = projects.filter((p) => p.kind === 'past');
+  const ext = 'target="_blank" rel="me noopener"';
+
   app.innerHTML = `
-  <section class="opening" aria-labelledby="hero-title">
-    <div class="wrap opening-grid">
-      <header class="opening-text">
-        <p class="mono opening-meta">Personal research site, New York, 2026</p>
-        <h1 id="hero-title" class="name">${esc(person.name)}</h1>
-        <p class="tagline">${esc(person.tagline)}</p>
-        <p class="intro">${esc(person.intro)}</p>
-      </header>
-      <aside class="panel-academic" aria-label="Academic information">
-        <dl>${person.panel.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-          <div><dt class="mono">Elsewhere</dt><dd class="panel-links"><a href="${esc(person.links.linkedin)}" target="_blank" rel="me noopener">LinkedIn</a> <a href="${esc(person.links.github)}" target="_blank" rel="me noopener">GitHub</a> <a href="#/s/cv">CV</a></dd></div>
-        </dl>
-      </aside>
-      <nav class="index" aria-label="Research index">
-        <p class="mono index-h">Index of studies</p>
-        <ol>${labs.map((l, i) => `<li><a href="#/lab/${l.id}"><span class="mono">${pad(i + 1)}</span><span class="index-title">${esc(l.title)}</span><span class="mono index-domain">${esc(l.domain)}</span></a></li>`).join('')}</ol>
-        <p class="index-more small"><a href="#/s/projects">All projects</a>&emsp;<a href="#/s/experience">Experience</a>&emsp;<a href="#/s/research">Research questions</a></p>
-      </nav>
-      <figure class="fig fig1">
-        <div id="fig1"></div>
-        <figcaption><span class="mono">Fig. 1</span> The question behind Study 01, as a plane. Move across it. Each dot is one of the study's scenarios; above the curve, an automated action needs a person's sign-off. <a href="#/lab/safety">Open the study</a>.</figcaption>
-      </figure>
-    </div>
-  </section>
+  <div class="page">
+    <section class="hello" aria-labelledby="hero-title">
+      <button class="doodle" type="button" aria-label="Ping the satellite">${DOODLE}</button>
+      <h1 id="hero-title">Hi, I’m Sumana <span class="wave" aria-hidden="true">👋</span></h1>
+      <p class="hello-line">I work on <span class="rotator" aria-hidden="true"><em>${esc(fields[0])}</em></span><span class="visually-hidden">${fields.map(esc).join(', ')}</span>.</p>
+      <p>I’m a graduate student in Technology Management at Columbia University, graduating in December 2027. Before that I studied Computer Science and Business at Albany State University, where I did undergraduate research with NASA MINDS and NASA Better Together.</p>
+      <p>Most of what I build turns imperfect measurements into decisions: a satellite index into a judgement about a field, a forecast into a battery dispatch, a set of interviews into a product requirement. I keep asking the same three things. <strong>What does the system actually know? How sure is it? And who answers for it when it’s wrong?</strong></p>
+      <p>Right now I’m looking for <strong>research assistant roles at Columbia</strong> and <strong>AI safety fellowships</strong>.</p>
+      <p>Find me on <a href="${esc(person.links.linkedin)}" ${ext}>LinkedIn</a> and <a href="${esc(person.links.github)}" ${ext}>GitHub</a>, or read my <a href="#/cv">one-page CV</a>.</p>
+    </section>
 
-  <section class="section" id="research" aria-labelledby="research-h">
-    <div class="wrap">
-      <div class="section-head"><span class="sec-no">§1 Research</span><h2 id="research-h">What I keep asking</h2><p>Four questions, each explored in a working study on this site.</p></div>
-      <div class="research-grid">
-        <p class="statement">${esc(agenda.statement)}</p>
-        <ol class="question-list">
-          ${agenda.questions.map((q) => {
-            const i = labs.findIndex((l) => l.id === q.lab);
-            return `<li><span class="mono q-no">Q${i + 1}</span><p class="question">${esc(q.q)}</p><a href="#/lab/${q.lab}" class="mono q-link">Study ${pad(i + 1)}</a></li>`;
-          }).join('')}
-        </ol>
-      </div>
-
-      <div class="method" id="method">
-        <div class="method-intro">
-          <h3>How each study is built</h3>
-          <p class="dim small">The same four steps run through every study. Choose a step, then a study.</p>
-          <div class="seg" role="group" aria-label="Study">
-            ${labs.map((l, i) => `<button class="seg-btn" data-method-lab="${l.id}" aria-pressed="${i === 0}">${esc(l.short)}</button>`).join('')}
-          </div>
-        </div>
-        <ol class="method-steps">
-          ${METHOD.map((m, i) => `<li><button class="method-step" data-step="${i}" aria-pressed="${i === 0}"><span class="mono">${i + 1}</span><span class="method-name">${esc(m.step)}</span></button></li>`).join('')}
-        </ol>
-        <div class="method-detail" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="labs" aria-labelledby="labs-h">
-    <div class="wrap">
-      <div class="section-head"><span class="sec-no">§2 Studies</span><h2 id="labs-h">Four working studies</h2><p>Each is an interactive paper: a question, a model you can change, and its assumptions and limits stated plainly. Data is synthetic or fictional and labelled as such.</p></div>
-      <div class="studies">
-        ${labs.map((l, i) => `
-        <article class="study" data-study="${l.id}">
-          <div class="study-no mono">Study ${pad(i + 1)}<br>${esc(l.domain)}${l.flagship ? '<br><span class="tag tag-flag">Flagship</span>' : ''}</div>
-          <div class="study-body">
-            <h3><a href="#/lab/${l.id}">${esc(l.title)}</a></h3>
-            <p class="study-q">${esc(agenda.questions.find((q) => q.lab === l.id)?.q || '')}</p>
-            <p class="study-sum">${esc(l.summary)}</p>
-            <a class="btn btn-small" href="#/lab/${l.id}">Open study ${pad(i + 1)}</a>
-          </div>
-          <figure class="study-fig" aria-hidden="true">${labPreview(l.id)}<figcaption class="mono">Fig. ${i + 2} ${esc(PREVIEW_CAPTION[l.id])}</figcaption></figure>
-        </article>`).join('')}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="projects" aria-labelledby="projects-h">
-    <div class="wrap">
-      <div class="section-head"><span class="sec-no">§3 Projects</span><h2 id="projects-h">Projects</h2><p>Past work from research programmes and jobs, and the new demonstrations built for this site. Each is marked.</p></div>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <div class="seg" role="group" aria-label="Project type">
-          <button class="seg-btn" data-kind="all" aria-pressed="true">All</button>
-          <button class="seg-btn" data-kind="past" aria-pressed="false">Past work</button>
-          <button class="seg-btn" data-kind="demo" aria-pressed="false">Demonstrations</button>
-        </div>
-        <div class="chips" role="group" aria-label="Domain">
-          ${projectDomains.map((d) => `<button class="chip" data-domain="${esc(d)}" aria-pressed="false">${esc(d)}</button>`).join('')}
-        </div>
-      </div>
-      <p class="mono" id="project-count" aria-live="polite"></p>
-      <div class="project-grid" id="project-grid"></div>
-    </div>
-  </section>
-
-  <section class="section" id="experience" aria-labelledby="experience-h">
-    <div class="wrap">
-      <div class="section-head"><span class="sec-no">§4 Experience</span><h2 id="experience-h">Experience</h2><p>Research and industry roles, newest first. Choose a skill to see where I used it.</p></div>
-      <div class="chips" role="group" aria-label="Highlight by skill">
-        ${skills.map((s) => `<button class="chip" data-skill="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('')}
-      </div>
-      <ol class="timeline">
-        ${experience.map((e) => `
-        <li class="tl-item" data-skills="${esc(e.skills.join('|'))}">
-          <div class="tl-date mono">${esc(e.dates)}</div>
-          <div class="tl-head"><h3>${esc(e.role)}</h3><p class="tl-org">${esc(e.org)}</p><p class="mono tl-group">${esc(e.group)}</p></div>
-          <div class="tl-body"><ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="tl-skills mono">${e.skills.map(esc).join(', ')}</p></div>
+    <section class="block" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Things you can play with</h2>
+      <p class="block-intro">Four small interactive studies, one for each question I care about. Move the sliders and see what breaks. All the data is synthetic or fictional, and says so.</p>
+      <ul class="study-list" id="labs">
+        ${labs.map((l) => `
+        <li>
+          <a href="#/lab/${l.id}">
+            <span class="study-spark" aria-hidden="true">${labPreview(l.id)}</span>
+            <span class="study-text">
+              <span class="study-title">${esc(l.title)}${l.flagship ? ' <span class="badge">my favourite</span>' : ''}</span>
+              <span class="study-q">${esc(agenda.questions.find((q) => q.lab === l.id)?.q || l.summary)}</span>
+            </span>
+          </a>
         </li>`).join('')}
-      </ol>
-      <div class="creds">
-        <div><h3>Presentations</h3>
-          <ul class="cred-list">${presentations.map((p) => `<li><span class="cred-title">${esc(p.title)}</span><span class="mono">${esc(p.kind)}, ${esc(p.venue)}, ${esc(p.date)}</span></li>`).join('')}</ul></div>
-        <div><h3>Selected honours</h3>
-          <ul class="cred-list">${honors.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>
-        <div><h3>Education</h3>
-          <ul class="cred-list">${education.map((e) => `<li><span class="cred-title">${esc(e.degree)}</span>${esc(e.school)}<br><span class="mono">${esc(e.dates)}</span>${e.detail ? `<br><span class="dim small">${esc(e.detail)}</span>` : ''}</li>`).join('')}</ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="interests" aria-labelledby="interests-h">
-    <div class="wrap">
-      <div class="section-head"><span class="sec-no">§5 Interests</span><h2 id="interests-h">Where I want to go deeper</h2><p>The questions I would like to work on as a research assistant and fellow.</p></div>
-      <dl class="interest-list">
-        ${interests.map((i, k) => `<div><dt><span class="mono">${String.fromCharCode(97 + k)}.</span> ${esc(i.title)}</dt><dd>${esc(i.body)}</dd></div>`).join('')}
-      </dl>
-    </div>
-  </section>
-
-  <section class="section" id="cv" aria-labelledby="cv-h">
-    <div class="wrap">
-      <div class="section-head"><span class="sec-no">§6 CV</span><h2 id="cv-h">Curriculum vitae</h2><p>A one-page summary. Print it, save it as a PDF, or download a plain-text copy.</p></div>
-      <div class="cv-actions">
-        ${person.links.cvPdf ? `<a class="btn btn-primary" href="${esc(person.links.cvPdf)}" download>Download CV (PDF)</a>` : ''}
-        <button class="btn${person.links.cvPdf ? '' : ' btn-primary'}" data-action="print-cv">Print or save as PDF</button>
-        <button class="btn" data-action="download-cv">Download as text</button>
-      </div>
-      <article class="cv-sheet" id="cv-sheet">
-        <header><h3>${esc(person.name)}</h3><p class="mono">${person.fields.map(esc).join(', ')}</p></header>
-        <h4>Education</h4>
-        <ul>${education.map((e) => `<li><strong>${esc(e.degree)}</strong>, ${esc(e.school)}, ${esc(e.dates)}${e.detail ? `. ${esc(e.detail)}` : ''}</li>`).join('')}</ul>
-        <h4>Research experience</h4>
-        <ul>${experience.filter((e) => e.group === 'Research').map((e) => `<li><strong>${esc(e.role)}</strong>, ${esc(e.org)}, ${esc(e.dates)}. ${esc(e.bullets[0])}</li>`).join('')}</ul>
-        <h4>Industry experience</h4>
-        <ul>${experience.filter((e) => e.group !== 'Research').map((e) => `<li><strong>${esc(e.role)}</strong>, ${esc(e.org)}, ${esc(e.dates)}</li>`).join('')}</ul>
-        <h4>Presentations</h4>
-        <ul>${presentations.map((p) => `<li>“${esc(p.title)}” (${esc(p.kind.toLowerCase())}), ${esc(p.venue)}, ${esc(p.date)}</li>`).join('')}</ul>
-        <h4>Selected honours</h4>
-        <ul>${honors.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-        <h4>Technical skills</h4>
-        <p>${esc(toolset)}</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="contact" aria-labelledby="contact-h">
-    <div class="wrap contact">
-      <span class="mono">§7 Contact</span>
-      <h2 id="contact-h">If any of this overlaps with your work, I would like to hear from you.</h2>
-      <p class="dim">I'm looking for research assistant roles at Columbia and fellowships in AI safety, and I'm glad to walk through any study here in detail.</p>
-      <ul class="contact-links">
-        ${person.links.email ? `<li><a href="mailto:${esc(person.links.email)}">${esc(person.links.email)}</a></li>` : ''}
-        ${person.links.linkedin ? `<li><a href="${esc(person.links.linkedin)}" rel="me noopener" target="_blank">LinkedIn</a></li>` : ''}
-        ${person.links.github ? `<li><a href="${esc(person.links.github)}" rel="me noopener" target="_blank">GitHub</a></li>` : ''}
       </ul>
-    </div>
-  </section>`;
+    </section>
 
-  // --- Method diagram ---------------------------------------------------
-  let mStep = 0, mLab = labs[0].id;
-  const renderMethod = () => {
-    const m = METHOD[mStep];
-    const lab = labs.find((l) => l.id === mLab);
-    $('.method-detail', app).innerHTML = `<p class="method-body">${esc(m.body)}</p>
-      <p class="method-app"><span class="mono">In the ${esc(lab.short)}</span><br>${esc(m.labs[mLab])}</p>
-      <a class="small" href="#/lab/${mLab}">Open this study</a>`;
-    $$('.method-step', app).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.step) === mStep)));
-    $$('[data-method-lab]', app).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.methodLab === mLab)));
+    <section class="block" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <ul class="plain-list">
+        ${past.map((p) => `<li><a href="#/project/${p.id}">${esc(p.title)}</a><span class="meta"> · ${esc(p.org)}, ${esc(p.dates)}</span><span class="desc">${esc(p.summary)}</span></li>`).join('')}
+      </ul>
+    </section>
+
+    <section class="block" id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Where I’ve been</h2>
+      <ul class="plain-list compact">
+        ${experience.map((e) => `<li><strong>${esc(e.role)}</strong>, ${esc(e.org)}<span class="meta"> · ${esc(e.dates)}</span></li>`).join('')}
+      </ul>
+      <p class="aside">${esc(education[1].degree)}, ${esc(education[1].school)}, GPA 3.7. Fun fact: I played NCAA Division II tennis there on a full scholarship 🎾</p>
+    </section>
+
+    <section class="block" id="interests" aria-labelledby="interests-h">
+      <h2 id="interests-h">What I want to dig into</h2>
+      <ul class="plain-list">
+        ${interests.map((i) => `<li><strong>${esc(i.title)}.</strong> <span class="dim">${esc(i.body)}</span></li>`).join('')}
+      </ul>
+    </section>
+
+    <section class="block say-hi" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Say hi</h2>
+      <p>The fastest way to reach me is a <a href="${esc(person.links.linkedin)}" ${ext}>message on LinkedIn</a>${person.links.email ? ` or an email to <a href="mailto:${esc(person.links.email)}">${esc(person.links.email)}</a>` : ''}. Bonus points if you open with your favourite crop 🌱</p>
+      <p class="ask">Ask me about <a class="ask-topic" href="#/lab/${esc(labs[0].id)}">${esc(labs[0].short)}</a></p>
+    </section>
+  </div>`;
+
+  const timers = [];
+  const reduced = prefersReducedMotion();
+
+  // Gently rotating words: the hello line and the "Ask me about" topic.
+  const rotate = (el, items, render, ms) => {
+    if (!el || reduced) return;
+    let i = 0;
+    timers.push(setInterval(() => {
+      if (el.matches(':hover, :focus-within')) return;
+      el.classList.add('is-out');
+      setTimeout(() => { i = (i + 1) % items.length; render(items[i]); el.classList.remove('is-out'); }, 300);
+    }, ms));
   };
-  $('.method', app).addEventListener('click', (e) => {
-    const s = e.target.closest('.method-step');
-    const l = e.target.closest('[data-method-lab]');
-    if (s) mStep = Number(s.dataset.step);
-    if (l) mLab = l.dataset.methodLab;
-    if (s || l) renderMethod();
-  });
-  renderMethod();
+  const rot = $('.rotator', app);
+  rotate(rot, fields, (f) => { rot.innerHTML = `<em>${esc(f)}</em>`; }, 2200);
+  const ask = $('.ask-topic', app);
+  rotate(ask, labs, (l) => { ask.textContent = l.short; ask.href = `#/lab/${l.id}`; }, 2600);
 
-  // --- Project filters --------------------------------------------------
-  const state = { kind: 'all', domains: new Set() };
-  const grid = $('#project-grid', app);
-  const renderProjects = () => {
-    const list = projects.filter((p) => (state.kind === 'all' || p.kind === state.kind) && (!state.domains.size || p.domains.some((d) => state.domains.has(d))));
-    $('#project-count', app).textContent = `Showing ${list.length} of ${projects.length} projects`;
-    grid.innerHTML = list.length ? `<ol class="project-list">${list.map((p) => {
-      const n = projects.indexOf(p) + 1;
-      const href = p.caseStudy ? `#/project/${p.id}` : `#/lab/${p.lab}`;
-      return `<li class="project-card">
-        <span class="mono pc-no">P${pad(n)}</span>
-        <span class="mono pc-year">${esc(p.dates)}</span>
-        <div class="pc-main"><h3><a href="${href}">${esc(p.title)}</a></h3><p class="pc-summary">${esc(p.summary)}</p></div>
-        <div class="pc-meta"><span class="tag ${p.kind === 'past' ? 'tag-past' : 'tag-demo'}">${p.kind === 'past' ? 'Past work' : 'Demonstration'}</span><span class="mono pc-org">${esc(p.org)}</span><span class="mono pc-domains">${p.domains.map(esc).join(', ')}</span></div>
-        <div class="pc-links small">${p.caseStudy ? `<a href="#/project/${p.id}">Case study</a>` : ''}${p.lab ? `<a href="#/lab/${p.lab}">Study</a>` : ''}</div>
-      </li>`;
-    }).join('')}</ol>` : `<div class="state-empty"><p>No projects match these filters.</p><button class="btn btn-small" data-action="clear-filters">Clear filters</button></div>`;
-  };
-  $('#projects', app).addEventListener('click', (e) => {
-    const k = e.target.closest('[data-kind]');
-    const d = e.target.closest('[data-domain]');
-    const clear = e.target.closest('[data-action="clear-filters"]');
-    if (k) { state.kind = k.dataset.kind; $$('[data-kind]', app).forEach((b) => b.setAttribute('aria-pressed', String(b === k))); }
-    if (d) { const v = d.dataset.domain; state.domains.has(v) ? state.domains.delete(v) : state.domains.add(v); d.setAttribute('aria-pressed', String(state.domains.has(v))); }
-    if (clear) {
-      state.kind = 'all'; state.domains.clear();
-      $$('[data-kind]', app).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === 'all')));
-      $$('[data-domain]', app).forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    }
-    if (k || d || clear) renderProjects();
-  });
-  renderProjects();
-
-  // --- Experience skill highlight --------------------------------------
-  $('#experience', app).addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-skill]');
-    if (!chip) return;
-    const on = chip.getAttribute('aria-pressed') !== 'true';
-    $$('[data-skill]', app).forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    chip.setAttribute('aria-pressed', String(on));
-    let count = 0;
-    $$('.tl-item', app).forEach((li) => {
-      const match = on && li.dataset.skills.split('|').includes(chip.dataset.skill);
-      if (match) count++;
-      li.classList.toggle('is-match', match);
-      li.classList.toggle('is-dim', on && !match);
-    });
-    announce(on ? `${count} roles use ${chip.dataset.skill}` : 'Skill highlight cleared');
+  // The doodle: each click takes a reading and the sprouts grow a little.
+  let pings = 0;
+  const doodle = $('.doodle', app);
+  doodle.addEventListener('click', () => {
+    pings += 1;
+    doodle.classList.remove('is-pinging'); void doodle.offsetWidth; doodle.classList.add('is-pinging');
+    doodle.style.setProperty('--grow', String(Math.min(1 + pings * 0.15, 2)));
+    doodle.setAttribute('aria-label', `Ping the satellite (${pings} reading${pings === 1 ? '' : 's'} taken)`);
   });
 
-  // --- CV ----------------------------------------------------------------
-  $('#cv', app).addEventListener('click', (e) => {
-    const a = e.target.closest('[data-action]');
-    if (!a) return;
-    if (a.dataset.action === 'print-cv') { document.body.classList.add('print-cv'); window.print(); setTimeout(() => document.body.classList.remove('print-cv'), 500); }
-    if (a.dataset.action === 'download-cv') download('Sumana-Panuganti-CV.txt', $('#cv-sheet', app).innerText);
-  });
-
-  return mountFig1($('#fig1', app));
+  return () => timers.forEach(clearInterval);
 }
-
-const PREVIEW_CAPTION = {
-  safety: 'Automation rate and residual harm against the oversight threshold.',
-  skyacres: 'NDVI over a season: expected (dashed) and under drought.',
-  energy: 'Demand, solar output and battery charge over 24 hours.',
-  agrione: 'Barrier profile for fictional persona A.',
-};

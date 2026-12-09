@@ -300,7 +300,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--ivory); pa
 .flow-node text { font: 12px var(--sans); fill: var(--ink); }
 .flow-node .flow-val { font: 11px var(--mono); fill: var(--ink-2); }
 .flow-edge { fill: none; stroke: var(--blue); stroke-opacity: 0.85; stroke-linecap: butt; transition: stroke-width 0.4s var(--ease); }
-.flow-edge.is-solar { stroke: #c9a24a; }
+.flow-edge.is-solar { stroke: #b8955a; }
 .flow-edge.is-grid { stroke: #a9b7bf; }
 .flow-edge.is-charge { stroke: var(--olive); }
 .flow-edge.is-unserved { stroke: var(--orange); }
