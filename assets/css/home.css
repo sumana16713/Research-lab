@@ -5,7 +5,8 @@
 .page p { max-width: none; }
 .portrait { width: 168px; height: 168px; object-fit: cover; border-radius: 50%; margin: 0 0 28px; }
 .hello h1 { font-size: clamp(2.2rem, 6vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 20px; }
-.hello p { font-size: 1.0625rem; line-height: 1.7; margin: 0 0 16px; }
+.hello p { font-size: 1.0625rem; line-height: 1.75; margin: 0 0 18px; }
+.hello .find-me { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .block { padding-top: 40px; scroll-margin-top: calc(var(--nav-h) + 8px); }
 .block h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin: 0 0 12px; }
 .block ul { margin: 0; padding-left: 1.2em; }
