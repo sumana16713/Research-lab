@@ -19,10 +19,10 @@
 .hello strong { font-weight: 600; }
 
 /* ---- Doodle ------------------------------------------------------------------ */
-.doodle { float: right; width: clamp(104px, 22vw, 150px); margin: -6px -8px 12px 24px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; --grow: 1; }
+.doodle { position: absolute; top: -34px; right: -18px; width: clamp(92px, 18vw, 128px); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; --grow: 1; filter: drop-shadow(0 6px 10px rgba(60, 48, 24, 0.12)); }
 .doodle-svg { width: 100%; height: auto; overflow: visible; }
 .d-orbit { fill: none; stroke: var(--rule-ink); stroke-width: 0.8; stroke-dasharray: 2 4; }
-.d-ground { fill: #efe4cc; stroke: var(--gold); stroke-width: 1.2; }
+.d-ground { fill: #f6efe0; stroke: var(--gold); stroke-width: 1.2; }
 .d-rows { fill: none; stroke: var(--olive); stroke-width: 1.6; stroke-linecap: round; }
 .d-sprouts path { fill: none; stroke: var(--olive); stroke-width: 1.6; stroke-linecap: round; }
 .d-sprouts { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--grow)); transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -35,6 +35,37 @@
 .doodle.is-pinging .d-beam { animation: beam 0.9s ease-out; }
 @keyframes beam { 0% { opacity: 0; } 25% { opacity: 0.45; } 100% { opacity: 0; } }
 .doodle:focus-visible { outline-offset: 6px; }
+
+
+/* ---- The satellite field ----------------------------------------------------------- */
+.field { position: relative; margin: 8px 0 36px; }
+.field-canvas { display: block; width: 100%; height: clamp(190px, 34vw, 250px); border-radius: 16px; border: 1px solid var(--rule-ink); background: #ece2cc; cursor: crosshair; touch-action: pan-y; box-shadow: var(--shadow); }
+.field figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 10px; font-size: var(--t-xs); color: var(--ink-2); }
+.field-legend { display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; letter-spacing: 0.06em; color: var(--ink-3); }
+.field-legend i { width: 14px; height: 8px; border-radius: 2px; display: inline-block; }
+.field-legend i:nth-of-type(1) { background: #c47854; margin-left: 6px; }
+.field-legend i:nth-of-type(2) { background: #d6aa5c; }
+.field-legend i:nth-of-type(3) { background: #8ca060; }
+.field-legend i:nth-of-type(4) { background: #5c8250; margin-right: 6px; }
+
+/* ---- Marker highlights ------------------------------------------------------------- */
+mark { background: linear-gradient(104deg, rgba(232, 203, 140, 0) 0.9%, rgba(232, 203, 140, 0.75) 2.4%, rgba(236, 213, 160, 0.55) 5.8%, rgba(236, 213, 160, 0.3) 93%, rgba(232, 203, 140, 0.7) 96%, rgba(232, 203, 140, 0) 98%); color: inherit; padding: 0.05em 0.25em; margin: 0 -0.1em; border-radius: 0.4em 0.2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 500; }
+
+/* ---- Headings with a little emoji -------------------------------------------------- */
+.h-emoji { display: inline-block; font-size: 0.72em; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.block h2:hover .h-emoji { transform: rotate(-12deg) scale(1.2); }
+
+/* ---- Each study gets its own colour ------------------------------------------------- */
+.study-list li { --c: var(--gold); --tint: #f6efe0; }
+.study-list .study-safety { --c: #b0694b; --tint: #f7e9e1; }
+.study-list .study-skyacres { --c: #6f8a5a; --tint: #edf1e4; }
+.study-list .study-energy { --c: #5f7d92; --tint: #e7eef2; }
+.study-list .study-agrione { --c: #b8955a; --tint: #f6efe0; }
+.study-list a { border-left: 3px solid transparent; }
+.study-list a:hover { background: var(--tint); border-left-color: var(--c); box-shadow: none; }
+.study-list .study-spark { background: var(--tint); border-color: transparent; }
+.study-domain { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+.study-list a:hover .study-title { color: var(--ink); }
 
 /* ---- Blocks ------------------------------------------------------------------- */
 .block { padding-top: clamp(3rem, 7vw, 4.5rem); scroll-margin-top: calc(var(--nav-h) + 8px); clear: both; }
