@@ -42,7 +42,7 @@ export function renderHome(app) {
       <button class="doodle" type="button" aria-label="Ping the satellite">${DOODLE}</button>
       <h1 id="hero-title">Hi, I’m Sumana <span class="wave" aria-hidden="true">👋</span></h1>
       <p class="hello-line">I work on <span class="rotator" aria-hidden="true"><em>${esc(fields[0])}</em></span><span class="visually-hidden">${fields.map(esc).join(', ')}</span>.</p>
-      <p>I’m a graduate student in Technology Management at Columbia University, graduating in December 2027. Before that I studied Computer Science and Business at Albany State University, where I did undergraduate research with NASA MINDS and NASA Better Together.</p>
+      <p>I’m a graduate student at Columbia University, graduating in December 2027. Before that I studied Computer Science and Business at Albany State University, where I did undergraduate research with NASA MINDS and NASA Better Together.</p>
       <p>Most of what I build turns imperfect measurements into decisions: a satellite index into a judgement about a field, a forecast into a battery dispatch, a set of interviews into a product requirement. I keep asking the same three things. <strong>What does the system actually know? How sure is it? And who answers for it when it’s wrong?</strong></p>
       <p>Right now I’m looking for <strong>research assistant roles at Columbia</strong> and <strong>AI safety fellowships</strong>.</p>
       <p>Find me on <a href="${esc(person.links.linkedin)}" ${ext}>LinkedIn</a> and <a href="${esc(person.links.github)}" ${ext}>GitHub</a>, or read my <a href="#/cv">one-page CV</a>.</p>
